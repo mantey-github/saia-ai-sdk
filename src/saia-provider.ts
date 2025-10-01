@@ -1,5 +1,10 @@
 import type { LanguageModelV2, EmbeddingModelV2, ImageModelV2 } from '@ai-sdk/provider';
-import { OpenAICompatibleChatLanguageModel, OpenAICompatibleCompletionLanguageModel, OpenAICompatibleEmbeddingModel, OpenAICompatibleImageModel } from '@ai-sdk/openai-compatible';
+import {
+  OpenAICompatibleChatLanguageModel,
+  OpenAICompatibleCompletionLanguageModel,
+  OpenAICompatibleEmbeddingModel,
+  OpenAICompatibleImageModel,
+} from '@ai-sdk/openai-compatible';
 import type { SAIAChatModelId, SAIAChatSettings } from './saia-chat-settings';
 import type { SAIACompletionModelId, SAIACompletionSettings } from './saia-completion-settings';
 import type { SAIAEmbeddingModelId, SAIAEmbeddingSettings } from './saia-embedding-settings';
@@ -42,42 +47,27 @@ export interface SAIAProvider {
   /**
    * Creates a model for text generation.
    */
-  (
-    modelId: SAIAChatModelId,
-    settings?: SAIAChatSettings,
-  ): LanguageModelV2;
+  (modelId: SAIAChatModelId, settings?: SAIAChatSettings): LanguageModelV2;
 
   /**
    * Creates a chat model for text generation.
    */
-  chatModel(
-    modelId: SAIAChatModelId,
-    settings?: SAIAChatSettings,
-  ): LanguageModelV2;
+  chatModel(modelId: SAIAChatModelId, settings?: SAIAChatSettings): LanguageModelV2;
 
   /**
    * Creates a completion model for text generation.
    */
-  completionModel(
-    modelId: SAIACompletionModelId,
-    settings?: SAIACompletionSettings,
-  ): LanguageModelV2;
+  completionModel(modelId: SAIACompletionModelId, settings?: SAIACompletionSettings): LanguageModelV2;
 
   /**
    * Creates a text embedding model for text generation.
    */
-  textEmbeddingModel(
-    modelId: SAIAEmbeddingModelId,
-    settings?: SAIAEmbeddingSettings,
-  ): EmbeddingModelV2<string>;
+  textEmbeddingModel(modelId: SAIAEmbeddingModelId, settings?: SAIAEmbeddingSettings): EmbeddingModelV2<string>;
 
   /**
    * Creates an image model for image generation.
    */
-  imageModel(
-    modelId: SAIAImageModelId,
-    settings?: SAIAImageSettings,
-  ): ImageModelV2;
+  imageModel(modelId: SAIAImageModelId, settings?: SAIAImageSettings): ImageModelV2;
 }
 
 /**
@@ -97,12 +87,8 @@ export interface SAIAProvider {
  * @param options - Configuration options for the SAIA provider
  * @returns A SAIA provider instance compatible with Vercel AI SDK
  */
-export function createSaia(
-  options: SAIAProviderOptions = {},
-): SAIAProvider {
-  const baseURL = withoutTrailingSlash(
-    options.baseURL ?? SAIA_BASE_URL,
-  );
+export function createSaia(options: SAIAProviderOptions = {}): SAIAProvider {
+  const baseURL = withoutTrailingSlash(options.baseURL ?? SAIA_BASE_URL);
 
   const getHeaders = () => ({
     Authorization: `Bearer ${loadApiKey({
@@ -144,43 +130,25 @@ export function createSaia(
     modelId: SAIAChatModelId,
     _settings: SAIAChatSettings = {}, // TODO: Use settings when supported by the underlying API
   ) => {
-    return new OpenAICompatibleChatLanguageModel(
-      modelId,
-      getCommonModelConfig('chat'),
-    );
+    return new OpenAICompatibleChatLanguageModel(modelId, getCommonModelConfig('chat'));
   };
 
   const createCompletionModel = (
     modelId: SAIACompletionModelId,
     _settings: SAIACompletionSettings = {}, // TODO: Use settings when supported by the underlying API
-  ) =>
-    new OpenAICompatibleCompletionLanguageModel(
-      modelId,
-      getCommonModelConfig('completion'),
-    );
+  ) => new OpenAICompatibleCompletionLanguageModel(modelId, getCommonModelConfig('completion'));
 
   const createTextEmbeddingModel = (
     modelId: SAIAEmbeddingModelId,
     _settings: SAIAEmbeddingSettings = {}, // TODO: Use settings when supported by the underlying API
-  ) =>
-    new OpenAICompatibleEmbeddingModel(
-      modelId,
-      getCommonModelConfig('embedding'),
-    );
+  ) => new OpenAICompatibleEmbeddingModel(modelId, getCommonModelConfig('embedding'));
 
   const createImageModel = (
     modelId: SAIAImageModelId,
     _settings: SAIAImageSettings = {}, // TODO: Use settings when supported by the underlying API
-  ) =>
-    new OpenAICompatibleImageModel(
-      modelId,
-     getCommonModelConfig('image'),
-    );
+  ) => new OpenAICompatibleImageModel(modelId, getCommonModelConfig('image'));
 
-  const provider = (
-    modelId: SAIAChatModelId,
-    settings?: SAIAChatSettings,
-  ) => createChatModel(modelId, settings);
+  const provider = (modelId: SAIAChatModelId, settings?: SAIAChatSettings) => createChatModel(modelId, settings);
 
   provider.completionModel = createCompletionModel;
   provider.chatModel = createChatModel;

@@ -38,7 +38,7 @@ export interface SAIAChatSettings {
   //  * Temperature for sampling.
   //  */
   // temperature?: number;
-  
+
   // /**
   //  * A unique identifier representing your end-user.
   //  */
