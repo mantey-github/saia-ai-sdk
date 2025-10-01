@@ -1,0 +1,26 @@
+src/
+*.test.ts
+*.spec.ts
+tsconfig.json
+tsup.config.ts
+eslint.config.mjs
+.prettierrc.js
+.prettierignore
+.vscode/
+.idea/
+.github/
+.husky/
+docs/
+
+# Misc
+.DS_Store
+.env
+.env.*
+*.log
+coverage/
+.cache/
+
+# Git
+.git/
+.gitignore
+.gitattributes
